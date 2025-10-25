@@ -1,0 +1,583 @@
+import React from "react";
+import {useState} from "react";
+import './Home.css';
+import './Home.css';
+function HomePage(){
+    const [formData,setFormData]=useState({
+        companyName:"",
+        applyingAsA:"Fresher",
+        coverLetterTone:"Formal",
+        jobDescription:"",
+        currentResume:""
+//AIzaSyD1V829c8BEWv1XDgZZ8CRldLvfsLPJcqc
+    })
+    const [geminiResponse,setgeminiResponse]=useState("");
+     async function handleGenerateData(){
+        console.log("Form Data:",formData);
+        const prompt=` You are a professional career coach and resume optimization expert. 
+Your task is to generate a personalized cover letter, improve the resume content, 
+and provide an ATS (Applicant Tracking System) analysis.
+
+Inputs:
+Company Name: ${formData.companyName}
+Experience Level: ${formData.applyingAsA}  (Fresher / Experienced)
+Job Description: ${formData.jobDescription}
+Current Resume: ${formData.currentResume} (If empty, assume no resume exists and create a draft)
+Preferred Tone: ${formData.coverLetterTone}
+
+Output (format clearly in sections):
+
+1. Tailored Cover Letter  
+Write a professional cover letter addressed to ${formData.companyName}.  
+Use the specified tone: ${formData.coverLetterTone}.  
+Highlight relevant skills and experiences based on the job description.  
+
+2. Updated Resume Content  
+Suggest optimized resume summary, bullet points, and skills tailored to ${formData.jobDescription}.  
+Ensure the content is concise, achievement-focused, and ATS-friendly.  
+
+3. Keyword Match Analysis  
+Extract the most important keywords from the job description.  
+Check if they exist in the provided resume (if given).  
+List missing keywords that should be added.  
+
+4. ATS Score Estimate (0–100)  
+Provide a rough ATS match score for the current resume against the job description.  
+Explain the reasoning briefly (e.g., missing keywords, formatting issues, irrelevant content).  
+
+Ensure the response is structured, clear, and easy to display in a React app.`;
+         const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
+// const options = {
+//   method: 'POST',
+//   headers: {
+//     'content-type': 'application/json',
+//     'X-goog-api-key': 'AIzaSyD1V829c8BEWv1XDgZZ8CRldLvfsLPJcqc'
+//   },
+//   body: `{"contents":[{"parts":[{"text":"${prompt}"}]}],"candidateCount":1,"temperatureSettings":{"maxOutputTokens":1024,"topP":0.8,"topK":40}}`
+// };const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent";
+
+const options = {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "x-goog-api-key":'AIzaSyD1V829c8BEWv1XDgZZ8CRldLvfsLPJcqc' // use env file
+  },
+  body: JSON.stringify({
+    contents: [
+      {
+        parts: [{ text: prompt }],
+      },
+    ],
+    generationConfig: {
+      maxOutputTokens: 1024,
+      temperature: 0.7,
+      topP: 0.8,
+      topK: 40,
+    },
+  }),
+};
+
+
+try {
+  const response = await fetch(url, options);
+  const data = await response.json();
+  console.log('generated gemini data: ',data.candidates[0].content.parts[0].text);
+  setgeminiResponse(data.candidates[0].content.parts[0].text);
+} catch (error) {
+  console.error(error);
+}
+    }
+    return(
+        <div className="min-vh-100 bg-light">
+          {/* Hero Section */}
+          <div className="bg-primary text-white py-5 mb-4">
+            <div className="container">
+              <div className="row align-items-center">
+                <div className="col-lg-8">
+                  <h1 className="display-4 fw-bold mb-3">Resume Builder AI</h1>
+                  <p className="lead mb-0">Transform your resume with AI-powered optimization for better job matches</p>
+                </div>
+                <div className="col-lg-4 text-center text-lg-end">
+                  <i className="bi bi-file-earmark-person display-1"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="container mb-5">
+            <div className="row justify-content-center">
+              <div className="col-lg-10">
+                <div className="card shadow-sm">
+                  <div className="card-body p-4">
+                    <form>
+                      <div className="row g-4">
+                        {/* Company Name */}
+                        <div className="col-md-6">
+                          <div className="form-floating">
+                            <input 
+                              type="text" 
+                              className="form-control" 
+                              id="companyName"
+                              placeholder="Enter company name"
+                              value={formData.companyName} 
+                              onChange={(e)=>setFormData({...formData,companyName:e.target.value})}
+                            />
+                            <label htmlFor="companyName">Company Name</label>
+                          </div>
+                        </div>
+
+                        {/* Experience Level */}
+                        <div className="col-md-3">
+                          <div className="form-floating">
+                            <select 
+                              className="form-select" 
+                              id="applyingAsA"
+                              value={formData.applyingAsA} 
+                              onChange={(e)=>setFormData({...formData,applyingAsA:e.target.value})}
+                            >
+                              <option value="Fresher">Fresher</option>
+                              <option value="Experienced">Experienced</option>
+                            </select>
+                            <label htmlFor="applyingAsA">Experience Level</label>
+                          </div>
+                        </div>
+
+                        {/* Cover Letter Tone */}
+                        <div className="col-md-3">
+                          <div className="form-floating">
+                            <select 
+                              className="form-select" 
+                              id="CoverLetterTone"
+                              value={formData.coverLetterTone} 
+                              onChange={(e)=>setFormData({...formData,coverLetterTone:e.target.value})}
+                            >
+                              <option value="Formal">Formal</option>
+                              <option value="Informal">Informal</option>
+                              <option value="Casual">Casual</option>
+                            </select>
+                            <label htmlFor="CoverLetterTone">Letter Tone</label>
+                          </div>
+                        </div>
+
+                        {/* Job Description */}
+                        <div className="col-12">
+                          <div className="form-floating">
+                            <textarea 
+                              className="form-control" 
+                              id="jobDescription" 
+                              style={{ height: '200px' }}
+                              placeholder="Enter job description"
+                              value={formData.jobDescription}
+                              onChange={(e)=>setFormData({...formData,jobDescription:e.target.value})}
+                            ></textarea>
+                            <label htmlFor="jobDescription">Job Description</label>
+                          </div>
+                        </div>
+
+                        {/* Current Resume */}
+                        <div className="col-12">
+                          <div className="form-floating">
+                            <textarea 
+                              className="form-control" 
+                              id="currentResume" 
+                              style={{ height: '200px' }}
+                              placeholder="Paste your current resume"
+                              value={formData.currentResume}
+                              onChange={(e)=>setFormData({...formData,currentResume:e.target.value})}
+                            ></textarea>
+                            <label htmlFor="currentResume">Current Resume</label>
+                          </div>
+                        </div>
+
+                        {/* Generate Button */}
+                        <div className="col-12 text-center">
+                          <button 
+                            type="button" 
+                            className="btn btn-primary btn-lg px-5 py-3 fw-semibold"
+                            onClick={handleGenerateData}
+                          >
+                            <i className="bi bi-magic me-2"></i>
+                            Generate Optimized Content
+                          </button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+{geminiResponse && (
+  <div className="container mb-5">
+    <div className="row justify-content-center">
+      <div className="col-lg-10">
+        <div className="text-center mb-4">
+          <h2 className="display-6 fw-bold">
+            <i className="bi bi-stars text-primary me-2"></i>
+            Generated Content
+          </h2>
+          <p className="text-muted">AI-optimized content based on your inputs</p>
+        </div>
+    
+    {/* Helper function to safely extract content */}
+    {(() => {
+      const extractSection = (start, end = null) => {
+        try {
+          if (!end) {
+            return geminiResponse.split(start)[1]?.trim() || '';
+          }
+          return geminiResponse.split(end)[0]?.split(start)[1]?.trim() || '';
+        } catch (error) {
+          console.error(`Error extracting section ${start}-${end}:`, error);
+          return '';
+        }
+      };
+
+      // Add this helper function to check if text contains any of the keywords
+      const containsKeyword = (text, keywords) => {
+        if (!text || !keywords) return false;
+        return keywords.some(keyword => 
+          text.toLowerCase().includes(keyword.toLowerCase())
+        );
+      };
+
+      // Extract all sections
+      const sections = {
+        coverLetter: extractSection('1. Tailored Cover Letter', '2. Updated Resume Content'),
+        resumeContent: extractSection('2. Updated Resume Content', '3. Keyword Match Analysis'),
+        keywordAnalysis: extractSection('3. Keyword Match Analysis', '4. ATS Score Estimate'),
+        atsScore: extractSection('4. ATS Score Estimate')
+      };
+
+      const extractKeywords = (text) => {
+        // Common technical keywords and skills to look for
+        const commonKeywords = [
+          'javascript', 'react', 'node', 'python', 'java', 'css', 'html', 'sql',
+          'api', 'aws', 'cloud', 'docker', 'kubernetes', 'git', 'agile', 'scrum',
+          'frontend', 'backend', 'full stack', 'testing', 'ci/cd', 'database',
+          'analytics', 'management', 'leadership', 'development', 'design', 'architecture',
+          'automation', 'deployment', 'security', 'monitoring', 'troubleshooting',
+          'optimization', 'scalability', 'performance', 'communication'
+        ];
+
+        // Extract words from text
+        const words = text.toLowerCase()
+          .replace(/[^\w\s]/g, ' ')  // Replace punctuation with spaces
+          .split(/\s+/)              // Split on whitespace
+          .filter(word => word.length > 2);  // Filter out short words
+
+        // Find technical terms and common job requirements
+        const extractedKeywords = new Set();
+        
+        // Look for single keywords
+        words.forEach(word => {
+          if (commonKeywords.includes(word)) {
+            extractedKeywords.add(word);
+          }
+        });
+
+        // Look for compound keywords (2-3 word phrases)
+        for (let i = 0; i < words.length - 1; i++) {
+          const twoWords = words[i] + ' ' + words[i + 1];
+          if (commonKeywords.includes(twoWords)) {
+            extractedKeywords.add(twoWords);
+          }
+          
+          if (i < words.length - 2) {
+            const threeWords = twoWords + ' ' + words[i + 2];
+            if (commonKeywords.includes(threeWords)) {
+              extractedKeywords.add(threeWords);
+            }
+          }
+        }
+
+        return Array.from(extractedKeywords);
+      };
+
+      const calculateATSScore = (jobKeywords, resumeKeywords) => {
+        if (!jobKeywords.length) return { score: 0, missing: [] };
+        
+        const foundKeywords = jobKeywords.filter(keyword => 
+          resumeKeywords.some(resumeWord => 
+            resumeWord.toLowerCase().includes(keyword.toLowerCase())
+          )
+        );
+
+        const missingKeywords = jobKeywords.filter(keyword => 
+          !resumeKeywords.some(resumeWord => 
+            resumeWord.toLowerCase().includes(keyword.toLowerCase())
+          )
+        );
+
+        // Calculate score based on keyword matches
+        const score = Math.round((foundKeywords.length / jobKeywords.length) * 100);
+
+        return {
+          score,
+          found: foundKeywords,
+          missing: missingKeywords
+        };
+      };
+
+      const parseKeywords = (content) => {
+        if (!content) return { important: [], missing: [] };
+        
+        const jobKeywords = extractKeywords(formData.jobDescription);
+        const resumeKeywords = formData.currentResume 
+          ? extractKeywords(formData.currentResume)
+          : [];
+
+        const analysis = calculateATSScore(jobKeywords, resumeKeywords);
+
+        return {
+          important: analysis.found,
+          missing: analysis.missing
+        };
+      };
+
+      const parseATSScore = (content, jobDesc, resume) => {
+        const jobKeywords = extractKeywords(jobDesc);
+        const resumeKeywords = resume ? extractKeywords(resume) : [];
+        
+        const analysis = calculateATSScore(jobKeywords, resumeKeywords);
+        
+        // Generate detailed analysis
+        let analysisText = [];
+        
+        // Keyword coverage analysis
+        analysisText.push(`Keyword Match Rate: ${analysis.score}%`);
+        
+        if (analysis.found.length > 0) {
+          analysisText.push('\nStrengths:');
+          analysisText.push('✓ Found keywords: ' + analysis.found.join(', '));
+        }
+        
+        if (analysis.missing.length > 0) {
+          analysisText.push('\nAreas for Improvement:');
+          analysisText.push('⚠️ Missing important keywords: ' + analysis.missing.join(', '));
+          analysisText.push('Consider incorporating these keywords in your resume to improve ATS score.');
+        }
+        
+        // Additional format and content analysis
+        if (resume) {
+          // Check resume length
+          const wordCount = resume.split(/\s+/).length;
+          if (wordCount < 300) {
+            analysisText.push('\n⚠️ Resume seems too short. Aim for 300-600 words.');
+          } else if (wordCount > 1000) {
+            analysisText.push('\n⚠️ Resume might be too long. Consider condensing it.');
+          }
+          
+          // Check for common formatting issues
+          if (resume.includes('|') || resume.includes('•')) {
+            analysisText.push('\n⚠️ Some special characters detected. Ensure they are ATS-friendly.');
+          }
+        }
+        
+        // Final score calculation
+        // Base score on keyword matches but adjust for other factors
+        let finalScore = analysis.score;
+        
+        if (resume) {
+          // Adjust score based on resume length
+          const wordCount = resume.split(/\s+/).length;
+          if (wordCount < 300 || wordCount > 1000) {
+            finalScore = Math.max(0, finalScore - 5);
+          }
+          
+          // Adjust for format issues
+          if (resume.includes('|') || resume.includes('•')) {
+            finalScore = Math.max(0, finalScore - 3);
+          }
+        } else {
+          // Penalize for no resume
+          finalScore = Math.max(0, finalScore - 20);
+          analysisText.push('\n⚠️ No resume provided. Score heavily penalized.');
+        }
+
+        return {
+          score: Math.min(100, Math.max(0, finalScore)), // Ensure score is between 0-100
+          analysis: analysisText.join('\n'),
+          keywordScore: analysis.score,
+          foundKeywords: analysis.found,
+          missingKeywords: analysis.missing
+        };
+      };
+
+      const keywords = parseKeywords(sections.keywordAnalysis);
+      const atsInfo = parseATSScore(sections.atsScore, formData.jobDescription, formData.currentResume);
+
+      return (
+        <>
+          {/* Cover Letter Section */}
+          <div className="card mb-4">
+            <div className="card-header bg-primary text-white">
+              <h3 className="mb-0">1. Tailored Cover Letter</h3>
+            </div>
+            <div className="card-body" style={{ whiteSpace: 'pre-wrap' }}>
+              {sections.coverLetter}
+            </div>
+          </div>
+
+          {/* Resume Content Section */}
+          <div className="card mb-4">
+            <div className="card-header bg-success text-white">
+              <h3 className="mb-0">2. Updated Resume Content</h3>
+            </div>
+            <div className="card-body" style={{ whiteSpace: 'pre-wrap' }}>
+              {sections.resumeContent?.replace(/<\/?[^>]+(>|$)/g, '')
+                .replace(/&lt;/g, '<')
+                .replace(/&gt;/g, '>')
+                .replace(/&amp;/g, '&')}
+            </div>
+          </div>
+
+          {/* Keyword Analysis Section */}
+          <div className="card mb-4">
+            <div className="card-header bg-info text-white">
+              <h3 className="mb-0">3. Keyword Match Analysis</h3>
+            </div>
+            <div className="card-body">
+              <div className="row">
+                {/* Important Keywords */}
+                <div className="col-12 mb-4">
+                  <div className="card bg-light">
+                    <div className="card-body">
+                      <h4 className="text-primary mb-3">
+                        <i className="bi bi-check-circle-fill me-2"></i>
+                        Important Keywords Found:
+                      </h4>
+                      <div className="d-flex flex-wrap gap-2">
+                        {keywords.important.length > 0 ? (
+                          keywords.important.map((keyword, index) => (
+                            <span key={index} className="badge bg-success p-2 fs-6">
+                              <i className="bi bi-check me-1"></i>
+                              {keyword}
+                            </span>
+                          ))
+                        ) : (
+                          <p className="text-muted mb-0">No keywords identified from the job description.</p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Missing Keywords */}
+                <div className="col-12">
+                  <div className="card bg-light">
+                    <div className="card-body">
+                      <h4 className="text-danger mb-3">
+                        <i className="bi bi-exclamation-triangle-fill me-2"></i>
+                        Missing Keywords:
+                      </h4>
+                      <div className="d-flex flex-wrap gap-2">
+                        {keywords.missing.length > 0 ? (
+                          keywords.missing.map((keyword, index) => (
+                            <span key={index} className="badge bg-danger p-2 fs-6">
+                              <i className="bi bi-plus-circle me-1"></i>
+                              {keyword}
+                            </span>
+                          ))
+                        ) : (
+                          <p className="text-success mb-0">
+                            <i className="bi bi-check-circle me-2"></i>
+                            Great! Your resume appears to include all important keywords.
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ATS Score Section */}
+          <div className="card mb-4">
+            <div className="card-header bg-warning">
+              <h3 className="mb-0">4. ATS Score Estimate</h3>
+            </div>
+            <div className="card-body">
+              <div className="ats-score-container">
+                {atsInfo.score !== null ? (
+                  <>
+                    <div className="text-center mb-4">
+                      <div className="position-relative d-inline-block">
+                        <div className={`display-1 mb-2 ${
+                          atsInfo.score >= 70 ? 'text-success' : 
+                          atsInfo.score >= 50 ? 'text-warning' : 'text-danger'
+                        }`}>
+                          {atsInfo.score}
+                        </div>
+                        <div className="h4 text-muted">out of 100</div>
+                      </div>
+                    </div>
+                    
+                    <div className="progress mb-4" style={{ height: '30px', backgroundColor: '#e9ecef' }}>
+                      <div 
+                        className={`progress-bar progress-bar-striped progress-bar-animated ${
+                          atsInfo.score >= 70 ? 'bg-success' : 
+                          atsInfo.score >= 50 ? 'bg-warning' : 'bg-danger'
+                        }`}
+                        role="progressbar" 
+                        style={{ width: `${atsInfo.score}%` }}
+                        aria-valuenow={atsInfo.score} 
+                        aria-valuemin="0" 
+                        aria-valuemax="100">
+                        {atsInfo.score}%
+                      </div>
+                    </div>
+
+                    <div className="score-description text-center mb-4">
+                      <h5 className={`${
+                        atsInfo.score >= 70 ? 'text-success' : 
+                        atsInfo.score >= 50 ? 'text-warning' : 'text-danger'
+                      }`}>
+                        {atsInfo.score >= 70 ? '✨ Excellent Match!' : 
+                         atsInfo.score >= 50 ? '🔨 Needs Some Improvement' : '⚠️ Significant Updates Needed'}
+                      </h5>
+                    </div>
+                  </>
+                ) : (
+                  <div className="text-center text-muted">
+                    <h5>Score calculation not available</h5>
+                  </div>
+                )}
+                
+                {atsInfo.analysis && (
+                  <div className="analysis-section">
+                    <div className="card bg-light">
+                      <div className="card-body">
+                        <h5 className="card-title mb-3">
+                          <i className="bi bi-clipboard-data me-2"></i>
+                          Detailed Analysis
+                        </h5>
+                        <div className="analysis-content" style={{ whiteSpace: 'pre-wrap' }}>
+                          {atsInfo.analysis.split('\n').map((line, index) => (
+                            <p key={index} className="mb-2">
+                              {line.trim() && <span>• {line.trim()}</span>}
+                            </p>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </>
+      );
+    })()}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default HomePage;

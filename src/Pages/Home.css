@@ -1,0 +1,173 @@
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #4a90e2 0%, #2557a7 100%);
+    padding: 4rem 0;
+    margin-bottom: 2rem;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+/* Form Styling */
+.form-floating > label {
+    color: #6c757d;
+}
+
+.form-control:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.25);
+}
+
+.form-select:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.25);
+}
+
+/* Card Styling */
+.content-card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s;
+}
+
+.content-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    border-radius: 1rem 1rem 0 0 !important;
+    padding: 1.5rem;
+}
+
+.card-header-icon {
+    font-size: 1.5rem;
+    margin-right: 0.75rem;
+}
+
+/* Generated Content Styling */
+.formatted-content {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #2c3e50;
+}
+
+.keyword-badge {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    margin: 0.25rem;
+    border-radius: 2rem;
+    font-weight: 500;
+}
+
+.keyword-badge.found {
+    background-color: #28a745;
+    color: white;
+}
+
+.keyword-badge.missing {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* ATS Score Styling */
+.ats-score {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    background: #f8f9fa;
+    border: 8px solid;
+}
+
+.score-circle.high {
+    border-color: #28a745;
+}
+
+.score-circle.medium {
+    border-color: #ffc107;
+}
+
+.score-circle.low {
+    border-color: #dc3545;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .card-header {
+        padding: 1rem;
+    }
+    
+    .ats-score {
+        font-size: 2.5rem;
+    }
+    
+    .score-circle {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* Loading State */
+.loading-spinner {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Button Styling */
+.btn-generate {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.btn-generate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* Section Transitions */
+.section-fade {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease-out;
+}
+
+.section-fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
