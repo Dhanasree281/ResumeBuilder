@@ -62,7 +62,7 @@ function HomePage() {
     // Function to format content within sections
     const formatContent = (content) => {
         if (!content) return null;
-        // Remove all occurrences of 'jaswanth' (case-insensitive)
+        
         const filteredContent = content.replace(/Dhanasree/gi, '');
         return filteredContent.split('\n').map((line, index) => {
             const trimmedLine = line.trim();
