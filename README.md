@@ -1,16 +1,36 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Resume Builder with ATS Scoring (AI-Powered)
 
-Currently, two official plugins are available:
+A React.js-based Resume Builder that analyzes resumes against a given Job Description (JD) and generates an ATS (Applicant Tracking System) score using AI, along with practical suggestions to improve resume alignment.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Features
+- Build resumes with a clean and responsive UI  
+- Paste resume content and job description for analysis  
+- AI-powered ATS score generation (0–100)  
+- Keyword matching between resume and JD  
+- Suggestions to improve ATS score and relevance  
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Tech Stack
+- **Frontend:** React.js, JavaScript, HTML, CSS  
+- **AI Integration:** Generative AI (Gemini / OpenAI)  
+- **Tools:** Axios, React Hooks, Git, GitHub  
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## How It Works
+1. User enters resume content and job description.  
+2. AI compares skills, keywords, and role requirements.  
+3. ATS score is generated with improvement tips.  
+
+---
+
+## Installation
+```bash
+git clone https://github.com/Dhanasree281/ResumeBuilder
+cd ResumeBuilder
+npm install
+npm start
